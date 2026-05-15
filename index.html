@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Magical Birthday Surprise 🦋🎉</title>
+
+<style>
+
+/* 🌌 BODY */
+body{
+    margin:0;
+
+    /* ✅ FIXED SCROLL */
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:black;
+    color:white;
+}
+
+/* ⭐ BACKGROUND */
+#stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-3;
+
+    background:
+    linear-gradient(to bottom,
+    #000428,#004e92);
+}
+
+/* ⭐ STARS */
+.star{
+    position:absolute;
+    color:white;
+
+    animation:
+    twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:0.2;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* 🌙 MOON */
+#moon{
+
+    position:fixed;
+
+    top:40px;
+    right:60px;
+
+    font-size:90px;
+
+    filter:
+    drop-shadow(0 0 20px white);
+
+    z-index:-1;
+}
+
+/* 🦋 MOVING BUTTERFLIES */
+
+.butterfly{
+
+    position:fixed;
+
+    z-index:999;
+
+    animation:
+    butterflyFly linear infinite;
+
+    pointer-events:none;
+}
+
+/* 🦋 NATURAL MOVEMENT */
+
+@keyframes butterflyFly{
+
+    0%{
+
+        transform:
+        translate(0px,0px)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    25%{
+
+        transform:
+        translate(120px,-80px)
+        rotate(15deg);
+    }
+
+    50%{
+
+        transform:
+        translate(250px,-30px)
+        rotate(-15deg);
+    }
+
+    75%{
+
+        transform:
+        translate(380px,-120px)
+        rotate(10deg);
+    }
+
+    100%{
+
+        transform:
+        translate(550px,-60px)
+        rotate(0deg);
+
+        opacity:0;
+    }
+}
+
+/* 🎁 BUTTONS */
+
+button{
+
+    margin-top:20px;
+
+    padding:15px 30px;
+
+    font-size:20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:hotpink;
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px hotpink;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    background:deeppink;
+
+    transform:scale(1.05);
+}
+
+/* 🎂 CAKE */
+
+#cake{
+
+    display:none;
+
+    font-size:100px;
+
+    margin-top:20px;
+
+    animation:
+    bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-15px);
+    }
+}
+
+/* 💌 MESSAGE */
+
+#message{
+
+    display:none;
+
+    max-width:850px;
+
+    margin:50px auto;
+
+    padding:25px;
+
+    line-height:1.8;
+
+    background:
+    rgba(255,255,255,0.1);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(8px);
+
+    /* ✅ FIX LONG TEXT */
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+}
+
+/* 🎈 BALLOONS */
+
+.balloon{
+
+    position:fixed;
+
+    bottom:-120px;
+
+    width:50px;
+    height:70px;
+
+    border-radius:50%;
+
+    animation:
+    floatUp linear infinite;
+
+    z-index:999;
+}
+
+@keyframes floatUp{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* 🎊 CONFETTI */
+
+.confetti{
+
+    position:fixed;
+
+    top:-20px;
+
+    width:10px;
+    height:10px;
+
+    animation:
+    fall linear infinite;
+
+    z-index:999;
+}
+
+@keyframes fall{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+    }
+
+    to{
+
+        transform:
+        translateY(120vh)
+        rotate(360deg);
+    }
+}
+
+/* 🎁 GIFTS */
+
+#giftContainer{
+
+    display:none;
+
+    margin-top:30px;
+}
+
+.gift{
+
+    display:inline-block;
+
+    font-size:70px;
+
+    margin:15px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.gift:hover{
+
+    transform:
+    scale(1.2)
+    rotate(10deg);
+}
+
+/* 💖 GIFT MESSAGE */
+
+#giftMessage{
+
+    margin-top:20px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    min-height:50px;
+}
+
+/* 💖 HEARTS */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-20px;
+
+    font-size:25px;
+
+    animation:
+    floatHeart 5s linear infinite;
+
+    z-index:999;
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+    }
+
+    to{
+
+        transform:translateY(-120vh);
+
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ BACKGROUND -->
+<div id="stars"></div>
+
+<!-- 🌙 MOON -->
+<div id="moon">🌙</div>
+
+<!-- 🎁 BUTTON -->
+<button onclick="celebrate()">
+🎁 Click for Surprise
+</button>
+
+<!-- ▶️ PLAY MUSIC -->
+<button onclick="playMusic()">
+▶️ Play Music
+</button>
+
+<!-- 🔇 STOP MUSIC -->
+<button onclick="stopMusic()">
+🔇 Stop Music
+</button>
+
+<br><br>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+
+<source
+src="Kanne Maniye Kan Imaiyae En Kai Kulla Malarnthavale.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- 🎂 CAKE -->
+<div id="cake">🎂</div>
+
+<!-- 💌 MESSAGE -->
+<div id="message">
+
+<h2>
+Happy Birthday to the Most Special Person in My Life 💙✨🎂
+</h2>
+
+<p>
+
+We played together in our childhood, sharing silly laughs and innocent laughter, and those memories will always stay close to my heart. Then life took us in different path and we didn’t talk for a long time, but when we reconnected in the same way, I feel so blessed to have a humanity filled person like u. Suddenly we became so close, and today you mean more to me that I can't explain. You are not just a role in my life, you're my brother, my best friend, and someone who cares for me like a father even he can't do it in some situations.
+
+You protect me, guide me, support me, and understand me in all the ways that no one does. I may have troubled you so many times, annoyed you wid my childish behavior, and tested your patience again and again, but not even for a single time, u don't ever hurt me or made me feel troubled. Instead, you always responded to me with care, maturity, and unconditional love. That is something I will forever be grateful for u.
+
+Your presence gives me strength, your words gives me comfort, and your silence gives me confidence. Now, I feels that whatever happens in my life, you are always there for me. On this valuable and precious day, I pray that life gives you back all the happiness you give to others. May all your dreams come true, may success follows you everywhere, and may you always be blessed with good health, peace, and endless joy.
+
+You are not just important to me — you are truly an irreplaceable character in my heart, and I am so thankful that life brought us back together and made our bond stronger than ever. Even through the disagreements, the connection between us remains a pure reflection of a family, making u the most and most irreplaceable person in my life and u r the one who has known my heart since the very beginning.
+
+U r a peaceful garden to me and I'm ur butterfly that I will always siragadichifying around u with my wings and gives glitters to u, and also I will support u in every hard situation that no one can done to u. No matter how many people come and go in life, your place in my heart can never be replaced by anyone. You are the person who understands my silence, notices my pain even when I smile, and stays beside me without expecting anything in return.Sometimes I wonder how my life would have been without your presence, and honestly it feels incomplete even to imagine that. You have become one of the biggest reasons behind my happiness, confidence, and peace. Even in my darkest moments, your words heal me in ways you may never realize.I promise that just like you stand for me in every situation, I will also stand beside you forever — in your happiness, your struggles, your victories, and your difficult times. No distance, no misunderstanding, and no situation can ever weaken the bond we share because it is built with pure love, trust, care, and respect.May your smile never fade, may your heart never feel pain, and may life always give you endless reasons to stay happy. I wish that every dream you hide in your heart turns into reality very soon. You deserve every beautiful thing in this world because you are one of the purest souls I have ever known.Once again, a very happieee birthday to the beautiful person 🎂✨💙. Thank you for being my safe place, my strength, my peace, and the most precious blessing in my life. No matter what happens, you will always remain my most favorite and forever irreplaceable person🦋💖
+
+</p>
+
+</div>
+
+<!-- 🎁 GIFTS -->
+<div id="giftContainer">
+
+<div class="gift"
+onclick="openGift()">🎁</div>
+
+<div class="gift"
+onclick="openGift()">💝</div>
+
+<div class="gift"
+onclick="openGift()">🎀</div>
+
+</div>
+
+<!-- 💖 MESSAGE -->
+<div id="giftMessage"></div>
+
+<script>
+
+/* ⭐ CREATE STARS */
+
+for(let i=0;i<180;i++){
+
+    let star=
+    document.createElement("div");
+
+    star.className="star";
+
+    star.innerHTML="✦";
+
+    star.style.left=
+    Math.random()*100+"%";
+
+    star.style.top=
+    Math.random()*100+"%";
+
+    star.style.fontSize=
+    (8+Math.random()*18)+"px";
+
+    document
+    .getElementById("stars")
+    .appendChild(star);
+}
+
+/* 🦋 CREATE BUTTERFLIES */
+
+function createButterflies(){
+
+    for(let i=0;i<35;i++){
+
+        let butterfly=
+        document.createElement("div");
+
+        butterfly.className=
+        "butterfly";
+
+        butterfly.innerHTML="🦋";
+
+        butterfly.style.left=
+        Math.random()*window.innerWidth+"px";
+
+        butterfly.style.top=
+        Math.random()*window.innerHeight+"px";
+
+        butterfly.style.fontSize=
+        (20+Math.random()*30)+"px";
+
+        butterfly.style.animationDuration=
+        (10+Math.random()*10)+"s";
+
+        butterfly.style.animationDelay=
+        Math.random()*10+"s";
+
+        butterfly.style.opacity=
+        0.5+Math.random()*0.5;
+
+        document.body
+        .appendChild(butterfly);
+    }
+}
+
+createButterflies();
+
+/* 🎉 CELEBRATION */
+
+function celebrate(){
+
+    playMusic();
+
+    document
+    .getElementById("message")
+    .style.display="block";
+
+    document
+    .getElementById("cake")
+    .style.display="block";
+
+    document
+    .getElementById("giftContainer")
+    .style.display="block";
+
+    /* 🎈 BALLOONS */
+
+    for(let i=0;i<30;i++){
+
+        let balloon=
+        document.createElement("div");
+
+        balloon.className=
+        "balloon";
+
+        balloon.style.left=
+        Math.random()*
+        window.innerWidth+"px";
+
+        balloon.style.backgroundColor=
+        "hsl("+
+        Math.random()*360+
+        ",100%,60%)";
+
+        balloon.style.animationDuration=
+        (5+Math.random()*3)+"s";
+
+        document.body
+        .appendChild(balloon);
+    }
+
+    /* 🎊 CONFETTI */
+
+    for(let i=0;i<150;i++){
+
+        let confetti=
+        document.createElement("div");
+
+        confetti.className=
+        "confetti";
+
+        confetti.style.left=
+        Math.random()*
+        window.innerWidth+"px";
+
+        confetti.style.backgroundColor=
+        "hsl("+
+        Math.random()*360+
+        ",100%,50%)";
+
+        confetti.style.animationDuration=
+        (3+Math.random()*3)+"s";
+
+        document.body
+        .appendChild(confetti);
+    }
+}
+
+/* ▶️ PLAY MUSIC */
+
+function playMusic(){
+
+    document
+    .getElementById("music")
+    .play();
+}
+
+/* 🔇 STOP MUSIC */
+
+function stopMusic(){
+
+    let music=
+    document
+    .getElementById("music");
+
+    music.pause();
+
+    music.currentTime=0;
+}
+
+/* 🎁 GIFT MESSAGES */
+
+const messages=[
+
+
+"💖 You are the best friend ever!",
+
+"✨ Thank you for always being there for me!",
+
+"🎂 May your life always be filled with happiness!",
+
+"💙 Your friendship means the world to me!",
+
+"🦋 Our friendship is forever special!",
+
+"🌟 Life feels beautiful with a friend like you!",
+
+"💫 Thank you for making my life brighter!",
+
+"🎉 Wishing endless smiles and success for you!"
+];
+
+/* 🎁 OPEN GIFT */
+
+function openGift(){
+
+    let randomMessage=
+
+    messages[
+    Math.floor(
+    Math.random()*
+    messages.length)];
+
+    document
+    .getElementById("giftMessage")
+    .innerHTML=randomMessage;
+}
+
+/* 🎆 FIREWORKS */
+
+function createFirework(){
+
+    let firework=
+    document.createElement("div");
+
+    firework.innerHTML="🎆";
+
+    firework.style.position="fixed";
+
+    firework.style.left=
+    Math.random()*
+    window.innerWidth+"px";
+
+    firework.style.top=
+    Math.random()*
+    window.innerHeight+"px";
+
+    firework.style.fontSize="40px";
+
+    firework.style.zIndex="999";
+
+    document.body
+    .appendChild(firework);
+
+    setTimeout(()=>{
+
+        firework.remove();
+
+    },1000);
+}
+
+setInterval(
+createFirework,3000);
+
+</script>
+
+</body>
+</html>
